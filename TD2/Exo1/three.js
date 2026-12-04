@@ -31,7 +31,7 @@ function animate( time ) {
   renderer.render( scene, camera );
 
 }
-loader.load('./Boombox.glb', function (glb) {
+loader.load('./BoomBox.glb', function (glb) {
     glb.scene.scale.set(70, 50, 60); // Scale up if it's too small
     glb.scene.position.x = 1.6;        // deplacer le modèle sur l'axe X
     glb.scene.position.y = 0;          // deplacer le modèle sur l'axe Y
