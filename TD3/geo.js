@@ -43,7 +43,7 @@ navigator.geolocation.getCurrentPosition(pos => {
 });
 
 // 5. Pays (restcountries) -> drapeau
-const cle = 'rc_live_3c016bda6b3d41239f68bcac382a955a';
+const cle = 'rc_live_206ccf1f9d854a26bb8a3dd5cbb98272';  // clé d'API gratuite sur https://restcountries.com/
 ['france', 'japan', 'brazil', 'canada', 'australia', 'cameroun','benin','belgique','argentine','chine','portugal',].forEach(nom => {
   fetch(`https://api.restcountries.com/countries/v5?q=${nom}&limit=1&api_key=${cle}`)
     .then(r => r.json())
