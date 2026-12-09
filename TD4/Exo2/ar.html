@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>TD4 - Objets géolocalisés dans la caméra (Three.js)</title>
+  <link rel="stylesheet" href="ar.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Flux de la caméra, derrière la scène 3D -->
+  <video id="video" playsinline autoplay muted></video>
+
+  <!-- Infos : position, cap, objets -->
+  <div id="info">Appuie sur « Démarrer »</div>
+
+  <!-- Bouton obligatoire : iPhone demande un clic pour autoriser la boussole -->
+  <button id="start">Démarrer</button>
+
+  <script type="module" src="ar.js"></script>
+</body>
+</html>

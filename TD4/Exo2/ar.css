@@ -1,0 +1,54 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+  font-family: system-ui, sans-serif;
+}
+
+/* La vidéo remplit l'écran, derrière tout */
+#video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Le canvas Three.js est transparent, au-dessus de la vidéo */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#info {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  color: white;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+#start {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 16px 32px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #852a2a;
+  color: white;
+}
