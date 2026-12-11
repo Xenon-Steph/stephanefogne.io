@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <title>GéoMon - Attrape-les dans ta ville !</title>
+  <title>GéoMon Arena - Attrape-les dans ta ville !</title>
 
   <!-- Leaflet (carte) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -33,14 +33,55 @@
     <video id="video" playsinline autoplay muted></video>
     <div id="scene3d"></div>
     <div id="aide-camera">Recherche des créatures…</div>
+    <div id="hud-balls">🔴 30</div>
+    <div id="astuce-lancer">Glisse la GéoBall vers le haut pour la lancer ⬆️</div>
   </section>
 
   <!-- Vue 3 : le Géodex (la collection) -->
   <section id="vue-geodex" class="vue">
     <h1>📖 Géodex</h1>
     <p id="geodex-compteur"></p>
+    <p id="inventaire"></p>
     <div id="geodex-grille"></div>
-    <button id="reinitialiser">Effacer mon Géodex</button>
+    <h2>Mon équipe</h2>
+    <div id="equipe-liste"></div>
+    <button id="reinitialiser">Recommencer la partie</button>
+  </section>
+
+  <!-- Vue 4 : combat dans une arène (par-dessus tout le reste) -->
+  <section id="vue-combat">
+    <div id="combat-scene"></div>
+
+    <div class="barre-pv" id="pv-adversaire">
+      <div class="nom"></div>
+      <div class="jauge"><div class="remplissage"></div></div>
+      <div class="chiffres"></div>
+    </div>
+    <div class="barre-pv" id="pv-joueur">
+      <div class="nom"></div>
+      <div class="jauge"><div class="remplissage"></div></div>
+      <div class="chiffres"></div>
+    </div>
+
+    <div id="combat-message"></div>
+    <div id="combat-actions">
+      <button data-action="attaque">👊 Charge</button>
+      <button data-action="special">✨ <span id="nom-special">Spéciale</span><span id="recharge"></span></button>
+      <button data-action="potion">🧪 Potion (<span id="nb-potions">0</span>)</button>
+      <button data-action="fuir">🏃 Fuir</button>
+    </div>
+
+    <div id="combat-choix" class="panneau">
+      <h2>Choisis ta créature</h2>
+      <div id="combat-choix-liste"></div>
+      <button id="combat-annuler">Abandonner</button>
+    </div>
+
+    <div id="combat-fin" class="panneau">
+      <h2 id="combat-fin-titre"></h2>
+      <p id="combat-fin-texte"></p>
+      <button id="combat-continuer">Continuer</button>
+    </div>
   </section>
 
   <div id="statut">📡 Recherche de ta position GPS…</div>

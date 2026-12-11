@@ -23,19 +23,42 @@ export function especeParId(id) {
 
 // Tirage au sort pondéré : une espèce de poids 20 sort 10 fois plus
 // souvent qu'une espèce de poids 2.
-export function tirerEspece() {
-  const total = ESPECES.reduce((somme, e) => somme + e.poids, 0);
+// typesBonus : types favorisés par l'environnement (ex. ['Eau'] près de la mer),
+// leur poids est multiplié par 4.
+export function tirerEspece(typesBonus = []) {
+  const poidsDe = (e) => e.poids * (typesBonus.includes(e.type) ? 4 : 1);
+  const total = ESPECES.reduce((somme, e) => somme + poidsDe(e), 0);
   let tirage = Math.random() * total;
   for (const e of ESPECES) {
-    tirage -= e.poids;
+    tirage -= poidsDe(e);
     if (tirage <= 0) return e;
   }
   return ESPECES[0];
 }
 
+// Niveau d'une créature sauvage : les rares sont un peu plus fortes
+export function tirerNiveau(espece) {
+  const bonus = { 'Commun': 0, 'Rare': 4, 'Légendaire': 10 }[espece.rarete] || 0;
+  return 1 + bonus + Math.floor(Math.random() * 10);
+}
+
+// Statistiques selon le niveau (serviront pour les combats)
+export function statsDe(niveau) {
+  return {
+    pvMax: 20 + niveau * 5,
+    attaque: 5 + niveau * 2
+  };
+}
+
+// Expérience nécessaire pour passer au niveau suivant
+export function xpPourNiveau(niveau) {
+  return 20 + niveau * 10;
+}
+
 // Construit le modèle 3D d'une créature avec des formes simples.
-// Le modèle mesure environ 1,3 m de haut et regarde vers +Z.
-export function creerModele(espece) {
+// Le modèle mesure environ 1,3 m de haut (un peu plus si son niveau est élevé)
+// et regarde vers +Z.
+export function creerModele(espece, niveau = 1) {
   const groupe = new THREE.Group();
   const couleur = new THREE.Color(espece.couleur);
   const clair = couleur.clone().lerp(new THREE.Color('white'), 0.6);
@@ -97,7 +120,10 @@ export function creerModele(espece) {
     groupe.add(aureole);
   }
 
+  const taille = 0.9 + Math.min(niveau, 30) * 0.02;
+  groupe.scale.setScalar(taille);
   groupe.userData.espece = espece;
+  groupe.userData.taille = taille;
   return groupe;
 }
 
