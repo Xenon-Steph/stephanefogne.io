@@ -1,0 +1,174 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  background: #111;
+}
+
+/* Les 3 vues prennent tout l'écran au-dessus de la barre du bas.
+   Une seule est visible à la fois (classe "active"). */
+.vue {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  bottom: 64px;
+  display: none;
+}
+.vue.active { display: block; }
+
+/* ===== Vue carte ===== */
+#carte { width: 100%; height: 100%; }
+
+#recentrer {
+  position: absolute;
+  right: 12px;
+  bottom: 60px;
+  z-index: 1000;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+.marqueur-creature {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.bouton-capturer {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #e63946;
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== Vue caméra ===== */
+#video, #scene3d, #scene3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#video { object-fit: cover; }
+#scene3d canvas { touch-action: none; }      /* le doigt sert à toucher, pas à scroller */
+
+/* Sur PC sans caméra : un ciel et une herbe à la place de la vidéo */
+#vue-camera.sans-camera {
+  background: linear-gradient(#7ec8e3 0%, #cdeffd 55%, #8bc34a 55%, #558b2f 100%);
+}
+#vue-camera.sans-camera #video { display: none; }
+
+#aide-camera {
+  position: absolute;
+  top: 12px; left: 12px; right: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.65);
+  color: white;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ===== Vue Géodex ===== */
+#vue-geodex {
+  overflow-y: auto;
+  padding: 16px;
+  background: #f5f5f5;
+}
+#vue-geodex h1 { margin: 8px 0 0; font-size: 24px; }
+#geodex-compteur { color: #666; }
+
+#geodex-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.fiche {
+  position: relative;
+  background: white;
+  border: 3px solid;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.fiche.inconnue { opacity: .5; }
+.fiche-emoji { font-size: 34px; }
+.fiche-nb {
+  position: absolute;
+  top: 6px; right: 8px;
+  font-weight: bold;
+  color: #444;
+}
+
+#reinitialiser {
+  margin: 24px 0;
+  padding: 10px 16px;
+  border: 1px solid #c33;
+  border-radius: 6px;
+  background: white;
+  color: #c33;
+}
+
+/* ===== Éléments communs ===== */
+#statut {
+  position: fixed;
+  left: 8px;
+  bottom: 72px;
+  z-index: 1001;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(0,0,0,.6);
+  color: white;
+  font-size: 12px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 70px;
+  z-index: 2000;
+  transform: translate(-50%, -20px);
+  max-width: 90%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #222;
+  color: white;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+#toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 64px;
+  display: flex;
+  background: white;
+  border-top: 1px solid #ddd;
+  z-index: 1002;
+}
+nav button {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #666;
+}
+nav button.active { color: #e63946; font-weight: bold; }

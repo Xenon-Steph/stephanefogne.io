@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>GéoMon - Attrape-les dans ta ville !</title>
+
+  <!-- Leaflet (carte) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Three.js (3D) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Vue 1 : la carte -->
+  <section id="vue-carte" class="vue active">
+    <div id="carte"></div>
+    <button id="recentrer" title="Me recentrer">◎</button>
+  </section>
+
+  <!-- Vue 2 : la caméra en réalité augmentée -->
+  <section id="vue-camera" class="vue">
+    <video id="video" playsinline autoplay muted></video>
+    <div id="scene3d"></div>
+    <div id="aide-camera">Recherche des créatures…</div>
+  </section>
+
+  <!-- Vue 3 : le Géodex (la collection) -->
+  <section id="vue-geodex" class="vue">
+    <h1>📖 Géodex</h1>
+    <p id="geodex-compteur"></p>
+    <div id="geodex-grille"></div>
+    <button id="reinitialiser">Effacer mon Géodex</button>
+  </section>
+
+  <div id="statut">📡 Recherche de ta position GPS…</div>
+  <div id="toast"></div>
+
+  <nav>
+    <button data-vue="carte" class="active">🗺️<br>Carte</button>
+    <button data-vue="camera">📷<br>Caméra</button>
+    <button data-vue="geodex">📖<br>Géodex</button>
+  </nav>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
